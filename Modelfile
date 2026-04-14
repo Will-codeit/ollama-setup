@@ -1,0 +1,26 @@
+# Gemma 4 E4B Modelfile for ollama
+# setup.sh overwrites the FROM path at create-time with the absolute GGUF path.
+FROM ./gemma-4-E4B-it-Q4_K_M.gguf
+
+# Gemma 4 chat template.
+# Uses <start_of_turn> / <end_of_turn> delimiters (same family as Gemma 3).
+# System role is natively supported in Gemma 4.
+TEMPLATE """{{ if .System }}<start_of_turn>system
+{{ .System }}<end_of_turn>
+{{ end }}{{ range .Messages }}{{ if eq .Role "user" }}<start_of_turn>user
+{{ .Content }}<end_of_turn>
+<start_of_turn>model
+{{ else if eq .Role "assistant" }}{{ .Content }}<end_of_turn>
+{{ end }}{{ end }}"""
+
+# Stop tokens
+PARAMETER stop "<end_of_turn>"
+PARAMETER stop "<start_of_turn>"
+
+# Google-recommended sampling parameters for Gemma 4
+PARAMETER temperature 1.0
+PARAMETER top_p 0.95
+PARAMETER top_k 64
+
+# Context window (E4B supports up to 128K; keep lower to save VRAM)
+PARAMETER num_ctx 8192
