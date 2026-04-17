@@ -13,11 +13,11 @@ registers it as the `gemma4e4b` model in ollama via a local Modelfile.
 
 ## Gemma 4 model lineup vs GTX 1080 (8 GB VRAM)
 
-| Model | Architecture | VRAM (Q4_K_M) | Fits? |
+| Model | Architecture | VRAM (Q4_K_M) |
 |---|---|---|---|
-| gemma-4-E4B | Dense, 4.5B effective | **4.98 GB** | Yes, comfortable |
-| gemma-4-26B-A4B | MoE, 3.8B active | 13.4 GB min | No — even 2-bit is 9.88 GB |
-| gemma-4-31B | Dense | >> 8 GB | No |
+| gemma-4-E4B | Dense, 4.5B effective | **4.98 GB** |
+| gemma-4-26B-A4B | MoE, 3.8B active | 13.4 GB min |
+| gemma-4-31B | Dense | >> 8 GB |
 
 `gemma-4-E4B` Q4_K_M at 4.98 GB leaves 3+ GB free while training runs.
 Set `OLLAMA_KEEP_ALIVE=0` in API calls to unload immediately after inference,
